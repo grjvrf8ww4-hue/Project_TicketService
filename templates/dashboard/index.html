@@ -1,0 +1,96 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<div class="section-heading">
+    <div>
+        <p class="eyebrow">
+            NIGHTPASS
+        </p>
+
+        <h1>ОБЗОР</h1>
+    </div>
+</div>
+
+<div class="dashboard-cards">
+    <article class="dashboard-card">
+        <span>Мероприятия</span>
+        <strong>{{ statistics.events }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Пользователи</span>
+        <strong>{{ statistics.customers }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Заказы</span>
+        <strong>{{ statistics.orders }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Оплаченные билеты</span>
+        <strong>{{ statistics.tickets }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Выручка</span>
+
+        <strong>
+            {{ statistics.revenue|floatformat:0 }}
+            ₸
+        </strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Свободные места</span>
+        <strong>{{ statistics.free_seats }}</strong>
+    </article>
+</div>
+
+<h2>Последние заказы</h2>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Заказ</th>
+            <th>Покупатель</th>
+            <th>Дата</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for order in recent_orders %}
+            <tr>
+                <td>
+                    <a href="{% url 'dashboard:order_detail' order.order_id %}">
+                        №{{ order.order_id }}
+                    </a>
+                </td>
+
+                <td>{{ order.customer.full_name }}</td>
+
+                <td>
+                    {{ order.order_date|date:"d.m.Y H:i" }}
+                </td>
+
+                <td>
+                    {{ order.total_amount|floatformat:0 }}
+                    ₸
+                </td>
+
+                <td>
+                    {{ order.get_status_display }}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5">
+                    Заказов пока нет.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

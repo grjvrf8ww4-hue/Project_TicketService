@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Оформление билета — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a
+            class="back-link"
+            href="{% url 'events:seat_selection' event.event_id %}"
+        >
+            ← Изменить место
+        </a>
+
+        <p class="eyebrow">
+            ОФОРМЛЕНИЕ
+        </p>
+
+        <h1>ПОКУПКА БИЛЕТА</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container checkout-layout">
+        <div class="checkout-form-card">
+            <h2>Способ оплаты</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.event_seat_id }}
+
+                {% if form.non_field_errors %}
+                    <div class="form-error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="payment-options">
+                    {% for radio in form.payment_method %}
+                        <label class="payment-option">
+                            {{ radio.tag }}
+
+                            <span class="payment-option-content">
+                                <strong>
+                                    {{ radio.choice_label }}
+                                </strong>
+
+                                {% if radio.data.value == "kaspi" %}
+                                    <small>
+                                        Оплата через Kaspi
+                                    </small>
+                                {% elif radio.data.value == "card" %}
+                                    <small>
+                                        Банковская карта
+                                    </small>
+                                {% else %}
+                                    <small>
+                                        Оплата оператору
+                                    </small>
+                                {% endif %}
+                            </span>
+                        </label>
+                    {% endfor %}
+                </div>
+
+                {{ form.payment_method.errors }}
+
+                <label class="accept-terms">
+                    {{ form.accept_terms }}
+
+                    <span>
+                        {{ form.accept_terms.label }}
+                    </span>
+                </label>
+
+                {{ form.accept_terms.errors }}
+
+                <button
+                    class="button checkout-button"
+                    type="submit"
+                >
+                    Оплатить
+                    {{ event_seat.price|floatformat:0 }}
+                    ₸
+                </button>
+            </form>
+        </div>
+
+        <aside class="checkout-ticket">
+            <div class="checkout-ticket-poster">
+                <img
+                    src="{% static event.poster_path %}"
+                    alt="{{ event.title }}"
+                >
+            </div>
+
+            <div class="checkout-ticket-content">
+                <p class="eyebrow">
+                    {{ event.category.name }}
+                </p>
+
+                <h2>{{ event.title }}</h2>
+
+                <div class="checkout-ticket-details">
+                    <div>
+                        <span>Дата</span>
+
+                        <strong>
+                            {{ event.event_date|date:"d.m.Y" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Время</span>
+
+                        <strong>
+                            {{ event.event_time|time:"H:i" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Ряд</span>
+
+                        <strong>
+                            {{ seat.row_number }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Место</span>
+
+                        <strong>
+                            {{ seat.seat_number }}
+                        </strong>
+                    </div>
+                </div>
+
+                <p class="checkout-venue">
+                    {{ event.venue.name }}
+                    <br>
+                    {{ event.venue.full_address }}
+                </p>
+
+                <div class="checkout-total">
+                    <span>Итого</span>
+
+                    <strong>
+                        {{ event_seat.price|floatformat:0 }}
+                        ₸
+                    </strong>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script
+    src="{% static 'js/checkout.js' %}"
+    defer
+></script>
+{% endblock %}

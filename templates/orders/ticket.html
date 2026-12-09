@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Билет №{{ ticket.ticket_id }} — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="ticket-page">
+    <div class="container">
+        <a
+            class="back-link"
+            href="{% url 'orders:ticket_list' %}"
+        >
+            ← Все билеты
+        </a>
+
+        <article class="electronic-ticket">
+            <div class="electronic-ticket-stub">
+                <span>NIGHTPASS</span>
+
+                <div class="fake-barcode">
+                    ||| || ||||| | ||||
+                </div>
+
+                <strong>
+                    №{{ ticket.ticket_id }}
+                </strong>
+            </div>
+
+            <div class="electronic-ticket-main">
+                <div>
+                    <p class="eyebrow">
+                        {{ event.category.name }}
+                    </p>
+
+                    <h1>{{ event.title }}</h1>
+                </div>
+
+                <div class="ticket-information">
+                    <div>
+                        <span>Дата</span>
+
+                        <strong>
+                            {{ event.event_date|date:"d.m.Y" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Время</span>
+
+                        <strong>
+                            {{ event.event_time|time:"H:i" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Ряд</span>
+
+                        <strong>
+                            {{ seat.row_number }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Место</span>
+
+                        <strong>
+                            {{ seat.seat_number }}
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="ticket-bottom">
+                    <p>
+                        {{ event.venue.name }}
+                        <br>
+                        {{ event.venue.full_address }}
+                    </p>
+
+                    <strong>
+                        {{ ticket.price|floatformat:0 }}
+                        ₸
+                    </strong>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

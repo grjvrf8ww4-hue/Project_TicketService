@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ event.title }} — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="event-detail">
+    <div class="container event-detail-grid">
+        <div class="event-detail-poster">
+            <img
+                src="{% static event.poster_path %}"
+                alt="{{ event.title }}"
+            >
+        </div>
+
+        <div class="event-detail-content">
+            <p class="eyebrow">
+                {{ event.category.name }}
+            </p>
+
+            <h1>{{ event.title }}</h1>
+
+            <p class="event-detail-description">
+                {{ event.description|default:"Описание появится позже." }}
+            </p>
+
+            <div class="event-information">
+                <div>
+                    <span>Дата</span>
+                    <strong>
+                        {{ event.event_date|date:"d E Y" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Время</span>
+                    <strong>
+                        {{ event.event_time|time:"H:i" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Площадка</span>
+                    <strong>
+                        {{ event.venue.name }}
+                    </strong>
+
+                    <small>
+                        {{ event.venue.full_address }}
+                    </small>
+                </div>
+
+                <div>
+                    <span>Организатор</span>
+                    <strong>
+                        {{ event.organizer.name }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="event-purchase-panel">
+                <div>
+                    <span>Цена от</span>
+
+                    <strong>
+                        {% if event.minimum_price %}
+                            {{ event.minimum_price|floatformat:0 }}
+                            ₸
+                        {% else %}
+                            Нет свободных мест
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Свободно</span>
+
+                    <strong>
+                        {{ event.free_seats_count }}
+                        мест
+                    </strong>
+                </div>
+
+                {% if event.free_seats_count %}
+                    <a
+                        class="button"
+                        href="{% url 'events:seat_selection' event.event_id %}"
+                    >
+                        Выбрать место →
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container review-layout">
+        <div>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">
+                        МНЕНИЯ ЗРИТЕЛЕЙ
+                    </p>
+
+                    <h2>Отзывы</h2>
+                </div>
+            </div>
+
+            <div class="review-list">
+                {% for review in reviews %}
+                    <article class="review-card">
+                        <div class="review-card-header">
+                            <strong>
+                                {{ review.customer.full_name }}
+                            </strong>
+
+                            <span>
+                                {{ review.rating }}/5 ★
+                            </span>
+                        </div>
+
+                        <p>
+                            {{ review.comment|default:"Без комментария" }}
+                        </p>
+
+                        <small>
+                            {{ review.review_date|date:"d.m.Y" }}
+                        </small>
+                    </article>
+                {% empty %}
+                    <div class="empty-state">
+                        <p>
+                            Отзывов пока нет.
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <aside class="review-form-card">
+            <h3>
+                {% if user_review %}
+                    Изменить отзыв
+                {% else %}
+                    Оставить отзыв
+                {% endif %}
+            </h3>
+
+            {% if request.user.is_authenticated %}
+                <form
+                    method="post"
+                    action="{% url 'events:review_submit' event.event_id %}"
+                >
+                    {% csrf_token %}
+
+                    {{ review_form.as_p }}
+
+                    <button
+                        class="button"
+                        type="submit"
+                    >
+                        Сохранить отзыв
+                    </button>
+                </form>
+            {% else %}
+                <p>
+                    Чтобы оставить отзыв,
+                    войдите в аккаунт.
+                </p>
+
+                <a
+                    class="button"
+                    href="/accounts/login/"
+                >
+                    Войти
+                </a>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+
+{% if similar_events %}
+<section class="section related-section">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">
+                    МОЖЕТ ПОНРАВИТЬСЯ
+                </p>
+
+                <h2>Похожие события</h2>
+            </div>
+        </div>
+
+        <div class="event-grid">
+            {% for event in similar_events %}
+                {% include "includes/event_card.html" %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

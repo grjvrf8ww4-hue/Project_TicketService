@@ -1,0 +1,65 @@
+{% load static %}
+
+<article class="event-card">
+    <a
+        class="event-card-poster"
+        href="{% url 'events:event_detail' event.event_id %}"
+    >
+        <img
+            src="{% static event.poster_path %}"
+            alt="Плакат мероприятия {{ event.title }}"
+            loading="lazy"
+        >
+
+        <span class="event-card-category">
+            {{ event.category.name }}
+        </span>
+    </a>
+
+    <div class="event-card-content">
+        <p class="event-card-date">
+            {{ event.event_date|date:"d E Y" }}
+            ·
+            {{ event.event_time|time:"H:i" }}
+        </p>
+
+        <h3>
+            <a
+                href="{% url 'events:event_detail' event.event_id %}"
+            >
+                {{ event.title }}
+            </a>
+        </h3>
+
+        <p class="event-card-location">
+            {{ event.venue.name }}
+            ·
+            {{ event.venue.city }}
+        </p>
+
+        <div class="event-card-footer">
+            <div>
+                <span class="event-card-label">
+                    Цена от
+                </span>
+
+                <strong>
+                    {% if event.minimum_price %}
+                        {{ event.minimum_price|floatformat:0 }}
+                        ₸
+                    {% else %}
+                        Нет мест
+                    {% endif %}
+                </strong>
+            </div>
+
+            <a
+                class="event-card-arrow"
+                href="{% url 'events:event_detail' event.event_id %}"
+                aria-label="Открыть мероприятие"
+            >
+                →
+            </a>
+        </div>
+    </div>
+</article>

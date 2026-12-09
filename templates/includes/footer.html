@@ -1,0 +1,46 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <a
+                class="site-logo"
+                href="{% url 'events:home' %}"
+            >
+                NIGHT<span>PASS</span>
+            </a>
+
+            <p class="footer-description">
+                Билеты на концерты, стендап,
+                балет и фестивали.
+            </p>
+        </div>
+
+        <div>
+            <h3>Навигация</h3>
+
+            <a href="{% url 'events:home' %}">
+                Главная
+            </a>
+
+            <a href="{% url 'events:event_list' %}">
+                Афиша
+            </a>
+        </div>
+
+        <div>
+            <h3>Контакты</h3>
+
+            <p>Алматы, Казахстан</p>
+
+            <a href="mailto:info@nightpass.kz">
+                info@nightpass.kz
+            </a>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        <p>
+            2026 NIGHTPASS.
+            Учебный проект.
+        </p>
+    </div>
+</footer>

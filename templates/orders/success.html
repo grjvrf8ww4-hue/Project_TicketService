@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Покупка завершена — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container success-card">
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <p class="eyebrow">
+            ОПЛАТА ПРОШЛА УСПЕШНО
+        </p>
+
+        <h1>
+            БИЛЕТ ВАШ!
+        </h1>
+
+        <p>
+            Заказ №{{ order.order_id }}
+            успешно оформлен.
+            Электронный билет уже находится
+            в личном кабинете.
+        </p>
+
+        <div class="success-actions">
+            {% if ticket %}
+                <a
+                    class="button"
+                    href="{% url 'orders:ticket_detail' ticket.ticket_id %}"
+                >
+                    Открыть билет
+                </a>
+            {% endif %}
+
+            <a
+                class="button button-secondary"
+                href="{% url 'orders:order_list' %}"
+            >
+                Все заказы
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

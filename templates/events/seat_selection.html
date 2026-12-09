@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Выбор места — {{ event.title }}
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a
+            class="back-link"
+            href="{% url 'events:event_detail' event.event_id %}"
+        >
+            ← Назад к мероприятию
+        </a>
+
+        <p class="eyebrow">
+            ВЫБОР МЕСТ
+        </p>
+
+        <h1>{{ event.title }}</h1>
+
+        <p>
+            {{ event.event_date|date:"d E Y" }}
+            ·
+            {{ event.event_time|time:"H:i" }}
+            ·
+            {{ event.venue.name }}
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container seat-layout">
+        <div class="seat-map-card">
+            <div class="stage">
+                СЦЕНА
+            </div>
+
+            <div class="seat-legend">
+                <span>
+                    <i class="seat-example seat-free"></i>
+                    Свободно
+                </span>
+
+                <span>
+                    <i class="seat-example seat-selected"></i>
+                    Выбрано
+                </span>
+
+                <span>
+                    <i class="seat-example seat-sold"></i>
+                    Недоступно
+                </span>
+            </div>
+
+            <div
+                class="seat-map"
+                data-seat-map
+            >
+                {% for row_number, seats in seat_rows %}
+                    <div class="seat-row">
+                        <span class="seat-row-label">
+                            Ряд {{ row_number }}
+                        </span>
+
+                        <div class="seat-row-items">
+                            {% for event_seat in seats %}
+                                <button
+                                    class="seat-button"
+                                    type="button"
+                                    data-seat
+                                    data-seat-id="{{ event_seat.event_seat_id }}"
+                                    data-row="{{ event_seat.seat.row_number }}"
+                                    data-number="{{ event_seat.seat.seat_number }}"
+                                    data-category="{{ event_seat.seat.seat_category|default:'Стандарт' }}"
+                                    data-price="{{ event_seat.price }}"
+                                    title="Ряд {{ event_seat.seat.row_number }}, место {{ event_seat.seat.seat_number }}"
+                                >
+                                    {{ event_seat.seat.seat_number }}
+                                </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="empty-state">
+                        <h2>
+                            Свободных мест нет
+                        </h2>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <aside class="selected-seat-card">
+            <p class="eyebrow">
+                ВАШ БИЛЕТ
+            </p>
+
+            <h2>{{ event.title }}</h2>
+
+            <div
+                class="selected-seat-empty"
+                data-seat-empty
+            >
+                Выберите свободное место
+                на схеме.
+            </div>
+
+            <div
+                class="selected-seat-information"
+                data-seat-information
+                hidden
+            >
+                <div>
+                    <span>Ряд</span>
+                    <strong data-selected-row>—</strong>
+                </div>
+
+                <div>
+                    <span>Место</span>
+                    <strong data-selected-number>—</strong>
+                </div>
+
+                <div>
+                    <span>Категория</span>
+                    <strong data-selected-category>—</strong>
+                </div>
+
+                <div>
+                    <span>Цена</span>
+                    <strong>
+                        <span data-selected-price>0</span>
+                        ₸
+                    </strong>
+                </div>
+
+                <a
+                    class="button"
+                    href="#"
+                    data-checkout-link
+                >
+                    Оформить билет →
+                </a>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.NIGHTPASS_CHECKOUT_URL = "/orders/checkout/";
+</script>
+
+<script
+    src="{% static 'js/seats.js' %}"
+    defer
+></script>
+{% endblock %}

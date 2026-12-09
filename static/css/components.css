@@ -1,0 +1,238 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 24px;
+
+    border: 0;
+    border-radius: var(--radius-small);
+
+    color: var(--color-dark);
+    background: var(--color-lime);
+
+    font-size: 0.86rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.button:hover {
+    box-shadow:
+        0 12px 34px rgba(200, 255, 50, 0.2);
+
+    transform: translateY(-2px);
+}
+
+.button-small {
+    min-height: 40px;
+    padding: 0 17px;
+}
+
+.button-secondary {
+    color: var(--color-text);
+    background: var(--color-surface-light);
+}
+
+.button-danger {
+    color: white;
+    background: var(--color-red);
+}
+
+.form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    outline: none;
+
+    color: var(--color-text);
+    background: var(--color-background-soft);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.form-control:focus {
+    border-color: var(--color-pink);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 59, 129, 0.13);
+}
+
+.form-control::placeholder {
+    color: #708199;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    font-weight: 750;
+}
+
+.form-error,
+.errorlist {
+    margin: 8px 0 0;
+    padding: 0;
+
+    color: #ff8f97;
+    font-size: 0.82rem;
+    list-style: none;
+}
+
+.help-text {
+    display: block;
+    margin-top: 7px;
+
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.section-heading > a {
+    color: var(--color-lime);
+    font-weight: 800;
+}
+
+.page-header {
+    padding: 75px 0;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.07);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 59, 129, 0.12),
+            transparent 50%
+        );
+}
+
+.page-header h1 {
+    margin-bottom: 22px;
+}
+
+.page-header p:last-child {
+    max-width: 650px;
+    margin-bottom: 0;
+
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+
+    color: var(--color-text-muted);
+}
+
+.back-link:hover {
+    color: var(--color-lime);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 60px;
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-medium);
+
+    color: var(--color-text-muted);
+    background: var(--color-background-soft);
+    text-align: center;
+}
+
+.messages-container {
+    position: fixed;
+    z-index: 150;
+    top: 96px;
+    right: 20px;
+    left: 20px;
+
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 10px;
+
+    pointer-events: none;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 470px);
+    padding: 15px 17px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+
+    background: var(--color-surface);
+    box-shadow: var(--shadow-large);
+
+    pointer-events: auto;
+}
+
+.message-success {
+    border-color: var(--color-green);
+}
+
+.message-error {
+    border-color: var(--color-red);
+}
+
+.message-warning {
+    border-color: var(--color-orange);
+}
+
+.message-close {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    margin-top: 50px;
+}
+
+.pagination a {
+    color: var(--color-lime);
+    font-weight: 800;
+}

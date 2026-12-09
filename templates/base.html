@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="description"
+        content="{{ site_description }}"
+    >
+
+    <title>
+        {% block title %}
+            {{ site_name }}
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/variables.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/components.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/events.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/seats.css' %}"
+    >
+
+    <link
+    rel="stylesheet"
+    href="{% static 'css/accounts.css' %}"
+    >
+
+    <link
+    rel="stylesheet"
+    href="{% static 'css/orders.css' %}"
+    >
+
+    <link
+    rel="stylesheet"
+    href="{% static 'css/dashboard.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/responsive.css' %}"
+    >
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+    {% include "includes/header.html" %}
+
+    {% include "includes/messages.html" %}
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include "includes/footer.html" %}
+
+    <script
+        src="{% static 'js/main.js' %}"
+        defer
+    ></script>
+
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>

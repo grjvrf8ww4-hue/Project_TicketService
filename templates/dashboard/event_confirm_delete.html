@@ -1,0 +1,47 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<p class="eyebrow">УДАЛЕНИЕ</p>
+
+<h1>Удалить мероприятие?</h1>
+
+<div class="dashboard-card">
+    <h2>{{ event.title }}</h2>
+
+    <p>
+        {{ event.event_date|date:"d.m.Y" }}
+        ·
+        {{ event.venue.name }}
+    </p>
+
+    {% if related_seats_count %}
+        <p class="form-error">
+            У мероприятия есть
+            {{ related_seats_count }}
+            связанных мест. Сначала необходимо
+            обработать связанные записи.
+        </p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button
+            class="button button-danger"
+            type="submit"
+            {% if related_seats_count %}
+                disabled
+            {% endif %}
+        >
+            Подтвердить удаление
+        </button>
+
+        <a
+            class="button button-secondary"
+            href="{% url 'dashboard:event_list' %}"
+        >
+            Отмена
+        </a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<p class="eyebrow">МОДЕРАЦИЯ</p>
+<h1>ОТЗЫВЫ</h1>
+
+<form method="get" class="dashboard-search">
+    <input
+        class="form-control"
+        type="search"
+        name="query"
+        value="{{ query }}"
+        placeholder="Пользователь или мероприятие"
+    >
+
+    <select
+        class="form-control"
+        name="rating"
+    >
+        <option value="">Все оценки</option>
+
+        {% for number in "54321" %}
+            <option
+                value="{{ number }}"
+                {% if rating == number %}
+                    selected
+                {% endif %}
+            >
+                {{ number }} звёзд
+            </option>
+        {% endfor %}
+    </select>
+
+    <button class="button" type="submit">
+        Найти
+    </button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Пользователь</th>
+            <th>Мероприятие</th>
+            <th>Оценка</th>
+            <th>Комментарий</th>
+            <th>Дата</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for review in reviews %}
+            <tr>
+                <td>{{ review.customer.full_name }}</td>
+                <td>{{ review.event.title }}</td>
+                <td>{{ review.rating }}/5</td>
+                <td>{{ review.comment|default:"—" }}</td>
+
+                <td>
+                    {{ review.review_date|date:"d.m.Y" }}
+                </td>
+
+                <td>
+                    <form
+                        method="post"
+                        action="{% url 'dashboard:review_delete' review.review_id %}"
+                        data-confirm-message="Удалить отзыв?"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            class="button button-danger button-small"
+                            type="submit"
+                        >
+                            Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">
+                    Отзывы не найдены.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    NIGHTPASS — билеты на события
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p class="eyebrow">
+                БИЛЕТНЫЙ СЕРВИС
+            </p>
+
+            <h1>
+                ТВОЙ ВЕЧЕР.<br>
+                ТВОЙ БИЛЕТ.
+            </h1>
+
+            <p class="hero-description">
+                Концерты, стендап, балет
+                и фестивали в одном месте.
+            </p>
+
+            <div class="hero-actions">
+                <a
+                    class="button"
+                    href="{% url 'events:event_list' %}"
+                >
+                    Смотреть афишу →
+                </a>
+
+                <span>
+                    {{ events_count }}
+                    предстоящих событий
+                </span>
+            </div>
+        </div>
+
+        {% if featured_events %}
+            {% with event=featured_events.0 %}
+                <a
+                    class="hero-ticket"
+                    href="{% url 'events:event_detail' event.event_id %}"
+                >
+                    <div class="hero-ticket-side">
+                        <span>NIGHTPASS</span>
+
+                        <strong>
+                            {{ event.event_date|date:"d.m" }}
+                        </strong>
+                    </div>
+
+                    <div class="hero-ticket-main">
+                        <span>
+                            {{ event.category.name }}
+                        </span>
+
+                        <h2>{{ event.title }}</h2>
+
+                        <p>
+                            {{ event.venue.name }}
+                            ·
+                            {{ event.event_time|time:"H:i" }}
+                        </p>
+
+                        <strong>
+                            Выбрать билет →
+                        </strong>
+                    </div>
+                </a>
+            {% endwith %}
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">
+                    БЛИЖАЙШИЕ СОБЫТИЯ
+                </p>
+
+                <h2>Не пропусти</h2>
+            </div>
+
+            <a href="{% url 'events:event_list' %}">
+                Вся афиша →
+            </a>
+        </div>
+
+        <div class="event-grid">
+            {% for event in featured_events %}
+                {% include "includes/event_card.html" %}
+            {% empty %}
+                <div class="empty-state">
+                    <h3>
+                        Мероприятий пока нет
+                    </h3>
+
+                    <p>
+                        Новые события появятся здесь.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="category-section">
+    <div class="container">
+        <p class="eyebrow">
+            ВЫБЕРИ НАСТРОЕНИЕ
+        </p>
+
+        <div class="category-list">
+            {% for category in categories %}
+                <a
+                    href="{% url 'events:event_list' %}?category={{ category.category_id }}"
+                >
+                    {{ category.name }}
+                    <span>→</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

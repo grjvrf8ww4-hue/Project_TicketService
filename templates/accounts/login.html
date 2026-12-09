@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Вход — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-layout">
+        <div class="auth-decoration">
+            <div>
+                <p class="eyebrow">
+                    NIGHTPASS
+                </p>
+
+                <h1>
+                    СНОВА<br>
+                    В ДЕЛЕ.
+                </h1>
+            </div>
+
+            <p>
+                Войдите, чтобы увидеть билеты,
+                заказы и выбрать новое событие.
+            </p>
+        </div>
+
+        <div class="auth-form-panel">
+            <h2>Вход</h2>
+
+            <p class="auth-form-description">
+                Введите логин и пароль.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ next }}"
+                >
+
+                {% if form.non_field_errors %}
+                    <div class="form-error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.password.label_tag }}
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </div>
+
+                <button
+                    class="button"
+                    type="submit"
+                >
+                    Войти
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Нет аккаунта?
+
+                <a href="{% url 'accounts:register' %}">
+                    Зарегистрироваться
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

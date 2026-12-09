@@ -1,0 +1,33 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<p class="eyebrow">CRUD</p>
+
+<h1>{{ page_title }}</h1>
+
+<form
+    method="post"
+    class="dashboard-form"
+>
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+        </div>
+    {% endfor %}
+
+    <button class="button" type="submit">
+        {{ submit_text }}
+    </button>
+
+    <a
+        class="button button-secondary"
+        href="{% url 'dashboard:event_list' %}"
+    >
+        Отмена
+    </a>
+</form>
+{% endblock %}

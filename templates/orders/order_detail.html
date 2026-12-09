@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Заказ №{{ order.order_id }} — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a
+            class="back-link"
+            href="{% url 'orders:order_list' %}"
+        >
+            ← Все заказы
+        </a>
+
+        <p class="eyebrow">
+            ЗАКАЗ
+        </p>
+
+        <h1>№{{ order.order_id }}</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container order-detail-layout">
+        <div>
+            <div class="order-summary">
+                <div>
+                    <span>Статус</span>
+
+                    <strong
+                        class="status-badge status-{{ order.status }}"
+                    >
+                        {{ order.get_status_display }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Дата</span>
+
+                    <strong>
+                        {{ order.order_date|date:"d.m.Y H:i" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Сумма</span>
+
+                    <strong>
+                        {{ order.total_amount|floatformat:0 }}
+                        ₸
+                    </strong>
+                </div>
+            </div>
+
+            <h2>Билеты</h2>
+
+            <div class="order-tickets">
+                {% for ticket in order.tickets.all %}
+                    <article class="order-ticket-row">
+                        <div>
+                            <strong>
+                                {{ ticket.event.title }}
+                            </strong>
+
+                            <span>
+                                Ряд {{ ticket.seat.row_number }},
+                                место {{ ticket.seat.seat_number }}
+                            </span>
+                        </div>
+
+                        <a
+                            href="{% url 'orders:ticket_detail' ticket.ticket_id %}"
+                        >
+                            Открыть билет →
+                        </a>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+
+        <aside class="order-actions-card">
+            <h3>Действия</h3>
+
+            {% if order.can_be_cancelled %}
+                <form
+                    method="post"
+                    action="{% url 'orders:order_cancel' order.order_id %}"
+                    data-confirm-message="Отменить заказ?"
+                >
+                    {% csrf_token %}
+
+                    <button
+                        class="button button-danger"
+                        type="submit"
+                    >
+                        Отменить заказ
+                    </button>
+                </form>
+            {% else %}
+                <p>
+                    Для этого заказа нет
+                    доступных действий.
+                </p>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}
+<script
+    src="{% static 'js/dashboard.js' %}"
+    defer
+></script>
+{% endblock %}

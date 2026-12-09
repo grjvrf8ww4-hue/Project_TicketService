@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<p class="eyebrow">УПРАВЛЕНИЕ</p>
+<h1>ЗАКАЗЫ</h1>
+
+<form method="get" class="dashboard-search">
+    <input
+        class="form-control"
+        type="search"
+        name="query"
+        value="{{ query }}"
+        placeholder="Номер, имя или почта"
+    >
+
+    <select
+        class="form-control"
+        name="status"
+    >
+        <option value="">Все статусы</option>
+
+        {% for value, label in status_choices %}
+            <option
+                value="{{ value }}"
+                {% if status == value %}
+                    selected
+                {% endif %}
+            >
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button class="button" type="submit">
+        Найти
+    </button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Заказ</th>
+            <th>Покупатель</th>
+            <th>Дата</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>
+                    <a href="{% url 'dashboard:order_detail' order.order_id %}">
+                        №{{ order.order_id }}
+                    </a>
+                </td>
+
+                <td>
+                    {{ order.customer.full_name }}
+                    <br>
+                    <small>{{ order.customer.email }}</small>
+                </td>
+
+                <td>
+                    {{ order.order_date|date:"d.m.Y H:i" }}
+                </td>
+
+                <td>
+                    {{ order.total_amount|floatformat:0 }}
+                    ₸
+                </td>
+
+                <td>
+                    {{ order.get_status_display }}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5">
+                    Заказы не найдены.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

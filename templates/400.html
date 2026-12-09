@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Ошибка запроса — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container success-card">
+        <p class="eyebrow">ОШИБКА 400</p>
+
+        <h1>НЕВЕРНЫЙ ЗАПРОС</h1>
+
+        <p>
+            Сервер не смог обработать запрос.
+        </p>
+
+        <a
+            class="button"
+            href="{% url 'events:home' %}"
+        >
+            На главную
+        </a>
+    </div>
+</section>
+{% endblock %}

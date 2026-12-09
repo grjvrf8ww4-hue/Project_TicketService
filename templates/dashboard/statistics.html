@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<p class="eyebrow">АНАЛИТИКА</p>
+<h1>СТАТИСТИКА</h1>
+
+<div class="dashboard-cards">
+    <article class="dashboard-card">
+        <span>Мероприятий</span>
+        <strong>{{ totals.events }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Продано билетов</span>
+        <strong>{{ totals.tickets }}</strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Общая выручка</span>
+
+        <strong>
+            {{ totals.revenue|floatformat:0 }}
+            ₸
+        </strong>
+    </article>
+</div>
+
+<h2>Выручка по мероприятиям</h2>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Мероприятие</th>
+            <th>Продано</th>
+            <th>Выручка</th>
+            <th>Рейтинг</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in event_revenue %}
+            <tr>
+                <td>{{ row.title }}</td>
+                <td>{{ row.tickets_sold }}</td>
+
+                <td>
+                    {{ row.revenue|floatformat:0 }}
+                    ₸
+                </td>
+
+                <td>
+                    {{ row.avg_rating|default:"—" }}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Загрузка площадок</h2>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Площадка</th>
+            <th>Мероприятий</th>
+            <th>Всего мест</th>
+            <th>Продано</th>
+            <th>Загрузка</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in venue_load %}
+            <tr>
+                <td>{{ row.venue }}</td>
+                <td>{{ row.events_cnt }}</td>
+                <td>{{ row.total_places }}</td>
+                <td>{{ row.sold_places }}</td>
+
+                <td>
+                    {{ row.load_percent|default:0 }}%
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

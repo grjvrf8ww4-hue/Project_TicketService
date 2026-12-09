@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Страница не найдена — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container success-card">
+        <p class="eyebrow">ОШИБКА 404</p>
+
+        <h1>СТРАНИЦЫ НЕТ</h1>
+
+        <p>
+            Возможно, адрес изменился
+            или страница была удалена.
+        </p>
+
+        <a
+            class="button"
+            href="{% url 'events:home' %}"
+        >
+            На главную
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Мои заказы — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">
+            ЛИЧНЫЙ КАБИНЕТ
+        </p>
+
+        <h1>МОИ ЗАКАЗЫ</h1>
+
+        <p>
+            История покупок и состояние заказов.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container order-list">
+        {% for order in orders %}
+            <article class="order-card">
+                <div class="order-card-header">
+                    <div>
+                        <span>Заказ</span>
+
+                        <strong>
+                            №{{ order.order_id }}
+                        </strong>
+                    </div>
+
+                    <span
+                        class="status-badge status-{{ order.status }}"
+                    >
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+
+                <div class="order-card-content">
+                    <div>
+                        <span>Дата заказа</span>
+
+                        <strong>
+                            {{ order.order_date|date:"d.m.Y H:i" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Сумма</span>
+
+                        <strong>
+                            {{ order.total_amount|floatformat:0 }}
+                            ₸
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Билетов</span>
+
+                        <strong>
+                            {{ order.tickets.count }}
+                        </strong>
+                    </div>
+                </div>
+
+                <a
+                    class="button button-secondary"
+                    href="{% url 'orders:order_detail' order.order_id %}"
+                >
+                    Подробнее →
+                </a>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>Заказов пока нет</h2>
+
+                <p>
+                    Выберите событие и купите
+                    первый билет.
+                </p>
+
+                <a
+                    class="button"
+                    href="{% url 'events:event_list' %}"
+                >
+                    Перейти в афишу
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

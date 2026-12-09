@@ -1,0 +1,84 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<a
+    class="back-link"
+    href="{% url 'dashboard:order_list' %}"
+>
+    ← Все заказы
+</a>
+
+<p class="eyebrow">ЗАКАЗ</p>
+
+<h1>№{{ order.order_id }}</h1>
+
+<div class="dashboard-cards">
+    <article class="dashboard-card">
+        <span>Покупатель</span>
+        <strong>{{ order.customer.full_name }}</strong>
+        <small>{{ order.customer.email }}</small>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Сумма</span>
+
+        <strong>
+            {{ order.total_amount|floatformat:0 }} ₸
+        </strong>
+    </article>
+
+    <article class="dashboard-card">
+        <span>Статус</span>
+        <strong>{{ order.get_status_display }}</strong>
+    </article>
+</div>
+
+<h2>Билеты</h2>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Мероприятие</th>
+            <th>Ряд</th>
+            <th>Место</th>
+            <th>Цена</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for ticket in order.tickets.all %}
+            <tr>
+                <td>{{ ticket.ticket_id }}</td>
+                <td>{{ ticket.event.title }}</td>
+                <td>{{ ticket.seat.row_number }}</td>
+                <td>{{ ticket.seat.seat_number }}</td>
+
+                <td>
+                    {{ ticket.price|floatformat:0 }} ₸
+                </td>
+
+                <td>{{ ticket.get_status_display }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if order.can_be_cancelled %}
+    <form
+        method="post"
+        action="{% url 'dashboard:order_cancel' order.order_id %}"
+        data-confirm-message="Отменить этот заказ?"
+    >
+        {% csrf_token %}
+
+        <button
+            class="button button-danger"
+            type="submit"
+        >
+            Отменить заказ
+        </button>
+    </form>
+{% endif %}
+{% endblock %}

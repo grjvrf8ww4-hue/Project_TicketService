@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Управление — NIGHTPASS
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/dashboard.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+        <p class="eyebrow">
+            УПРАВЛЕНИЕ
+        </p>
+
+        <nav>
+            <a href="{% url 'dashboard:index' %}">
+                Обзор
+            </a>
+
+            <a href="{% url 'dashboard:event_list' %}">
+                Мероприятия
+            </a>
+
+            <a href="{% url 'dashboard:order_list' %}">
+                Заказы
+            </a>
+
+            <a href="{% url 'dashboard:user_list' %}">
+                Пользователи
+            </a>
+
+            <a href="{% url 'dashboard:review_list' %}">
+                Отзывы
+            </a>
+
+            <a href="{% url 'dashboard:statistics' %}">
+                Статистика
+            </a>
+
+            <a href="{% url 'events:home' %}">
+                ← Вернуться на сайт
+            </a>
+        </nav>
+    </aside>
+
+    <section class="dashboard-content">
+        {% block dashboard_content %}
+        {% endblock %}
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script
+    src="{% static 'js/dashboard.js' %}"
+    defer
+></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Ошибка сервера — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container success-card">
+        <p class="eyebrow">ОШИБКА 500</p>
+
+        <h1>ЧТО-ТО ПОШЛО НЕ ТАК</h1>
+
+        <p>
+            Ошибка записана в журнал.
+            Попробуйте повторить действие позже.
+        </p>
+
+        <a
+            class="button"
+            href="{% url 'events:home' %}"
+        >
+            На главную
+        </a>
+    </div>
+</section>
+{% endblock %}

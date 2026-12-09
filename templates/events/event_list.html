@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Афиша — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">NIGHTPASS</p>
+
+        <h1>АФИША</h1>
+
+        <p>
+            Найди событие и выбери своё место.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <form
+            class="filter-panel"
+            method="get"
+        >
+            <div class="filter-field filter-search">
+                {{ form.query.label_tag }}
+                {{ form.query }}
+            </div>
+
+            <div class="filter-field">
+                {{ form.category.label_tag }}
+                {{ form.category }}
+            </div>
+
+            <div class="filter-field">
+                {{ form.city.label_tag }}
+                {{ form.city }}
+            </div>
+
+            <div class="filter-field">
+                {{ form.date_from.label_tag }}
+                {{ form.date_from }}
+            </div>
+
+            <div class="filter-field">
+                {{ form.date_to.label_tag }}
+                {{ form.date_to }}
+            </div>
+
+            <button
+                class="button"
+                type="submit"
+            >
+                Найти
+            </button>
+
+            <a
+                class="button button-secondary"
+                href="{% url 'events:event_list' %}"
+            >
+                Сбросить
+            </a>
+        </form>
+
+        <div class="catalog-toolbar">
+            <p>
+                Найдено:
+                <strong>{{ page.paginator.count }}</strong>
+            </p>
+
+            <div class="sort-links">
+                <span>Сортировка:</span>
+
+                <a
+                    {% if sort == "date" %}
+                        class="active"
+                    {% endif %}
+                    href="?sort=date{% if query_string %}&{{ query_string }}{% endif %}"
+                >
+                    По дате
+                </a>
+
+                <a
+                    {% if sort == "price" %}
+                        class="active"
+                    {% endif %}
+                    href="?sort=price{% if query_string %}&{{ query_string }}{% endif %}"
+                >
+                    По цене
+                </a>
+
+                <a
+                    {% if sort == "rating" %}
+                        class="active"
+                    {% endif %}
+                    href="?sort=rating{% if query_string %}&{{ query_string }}{% endif %}"
+                >
+                    По рейтингу
+                </a>
+            </div>
+        </div>
+
+        <div class="event-grid">
+            {% for event in events %}
+                {% include "includes/event_card.html" %}
+            {% empty %}
+                <div class="empty-state">
+                    <h2>Ничего не найдено</h2>
+
+                    <p>
+                        Измени параметры поиска.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% include "includes/pagination.html" %}
+    </div>
+</section>
+{% endblock %}

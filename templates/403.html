@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Доступ запрещён — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container success-card">
+        <p class="eyebrow">ОШИБКА 403</p>
+
+        <h1>НЕТ ДОСТУПА</h1>
+
+        <p>
+            У вашей учётной записи
+            недостаточно прав.
+        </p>
+
+        <a
+            class="button"
+            href="{% url 'events:home' %}"
+        >
+            На главную
+        </a>
+    </div>
+</section>
+{% endblock %}

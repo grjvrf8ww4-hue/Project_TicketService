@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Мои билеты — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">
+            ЛИЧНЫЙ КАБИНЕТ
+        </p>
+
+        <h1>МОИ БИЛЕТЫ</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container ticket-list">
+        {% for ticket in tickets %}
+            <a
+                class="mini-ticket"
+                href="{% url 'orders:ticket_detail' ticket.ticket_id %}"
+            >
+                <div class="mini-ticket-side">
+                    №{{ ticket.ticket_id }}
+                </div>
+
+                <div class="mini-ticket-content">
+                    <span>
+                        {{ ticket.event.category.name }}
+                    </span>
+
+                    <h2>{{ ticket.event.title }}</h2>
+
+                    <p>
+                        {{ ticket.event.event_date|date:"d.m.Y" }}
+                        ·
+                        {{ ticket.event.event_time|time:"H:i" }}
+                    </p>
+
+                    <strong>
+                        Ряд {{ ticket.seat.row_number }},
+                        место {{ ticket.seat.seat_number }}
+                    </strong>
+                </div>
+            </a>
+        {% empty %}
+            <div class="empty-state">
+                <h2>Билетов пока нет</h2>
+
+                <a
+                    class="button"
+                    href="{% url 'events:event_list' %}"
+                >
+                    Выбрать мероприятие
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

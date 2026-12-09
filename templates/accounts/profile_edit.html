@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Изменение профиля — NIGHTPASS
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-layout">
+        <div class="auth-decoration">
+            <div>
+                <p class="eyebrow">
+                    ПРОФИЛЬ
+                </p>
+
+                <h1>
+                    ТВОИ<br>
+                    ДАННЫЕ.
+                </h1>
+            </div>
+
+            <p>
+                Актуальная почта связывает
+                аккаунт Django с покупателем
+                в базе TicketService.
+            </p>
+        </div>
+
+        <div class="auth-form-panel">
+            <h2>Изменить профиль</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+
+                <button
+                    class="button"
+                    type="submit"
+                >
+                    Сохранить
+                </button>
+
+                <a
+                    class="button button-secondary"
+                    href="{% url 'accounts:profile' %}"
+                >
+                    Отмена
+                </a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

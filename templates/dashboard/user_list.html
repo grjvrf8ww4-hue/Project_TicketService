@@ -1,0 +1,56 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_content %}
+<p class="eyebrow">БАЗА ДАННЫХ</p>
+<h1>ПОЛЬЗОВАТЕЛИ</h1>
+
+<form method="get" class="dashboard-search">
+    <input
+        class="form-control"
+        type="search"
+        name="query"
+        value="{{ query }}"
+        placeholder="Имя, почта или телефон"
+    >
+
+    <button class="button" type="submit">
+        Найти
+    </button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Почта</th>
+            <th>Телефон</th>
+            <th>Регистрация</th>
+            <th>Заказов</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for customer in customers %}
+            <tr>
+                <td>{{ customer.user_id }}</td>
+                <td>{{ customer.full_name }}</td>
+                <td>{{ customer.email }}</td>
+                <td>{{ customer.phone|default:"—" }}</td>
+
+                <td>
+                    {{ customer.registration_date|date:"d.m.Y" }}
+                </td>
+
+                <td>{{ customer.orders_count }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">
+                    Пользователи не найдены.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
